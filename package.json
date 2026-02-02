@@ -1,0 +1,33 @@
+{
+  "name": "university-api",
+  "version": "1.0.0",
+  "description": "University Class Registration Database System",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "npm run seed && node src/index.js",
+    "dev": "node src/index.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": [
+    "university",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@faker-js/faker": "^8.4.1",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "sequelize": "^6.35.0",
+    "sqlite3": "^5.1.6",
+    "swagger-ui-express": "^5.0.0",
+    "swagger-jsdoc": "^6.2.8"
+  },
+  "devDependencies": {
+    "prettier": "^3.1.0"
+  }
+}
