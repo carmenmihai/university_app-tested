@@ -6,8 +6,12 @@
   "main": "src/index.js",
   "scripts": {
     "start": "npm run seed && node src/index.js",
-    "dev": "node src/index.js",
-    "seed": "node src/seed.js"
+    "api": "node src/index.js",
+    "client": "npm --prefix web run dev",
+    "dev": "concurrently \"npm:api\" \"npm:client\"",
+    "seed": "node src/seed.js",
+    "build:web": "npm --prefix web run build",
+    "preview:web": "npm --prefix web run preview"
   },
   "keywords": [
     "university",
@@ -28,6 +32,7 @@
     "swagger-jsdoc": "^6.2.8"
   },
   "devDependencies": {
-    "prettier": "^3.1.0"
+    "prettier": "^3.1.0",
+    "concurrently": "^8.2.2"
   }
 }
