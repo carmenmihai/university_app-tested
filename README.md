@@ -131,14 +131,37 @@ The 48 test cases organized by functional area.
 
 The registration defect, its reproduction steps, and the technical investigation.
 
-![Jira Bug Report](docs/jira-bug-report.png)
+## Additional Evidence
 
-### Additional Evidence
+### Jira Bug Report 1
 
-- [jira-board.png](docs/jira-board.png) – Jira board and workflow statuses
-- [jira-bug-report-2.png](docs/jira-bug-report-2.png) – Additional bug report evidence
-- [bug-devtools-course-details.png](docs/bug-devtools-course-details.png) – Course Details registration error
-- [bug-devtools-sections.png](docs/bug-devtools-sections.png) – Sections registration error
+The registration defect, its reproduction steps, and the technical investigation.
+
+![Jira Bug Report 1](docs/jira-bug-report-1.png)
+
+### Jira Board
+
+Jira board and workflow statuses.
+
+![Jira Board](docs/jira-board.png)
+
+### Jira Bug Report 2
+
+Additional bug report evidence.
+
+![Jira Bug Report 2](docs/jira-bug-report-2.png)
+
+### Course Details Registration Error
+
+Course Details registration error.
+
+![Course Details](docs/bug-devtools-course-details.png)
+
+### Sections Registration Error
+
+Sections registration error.
+
+![Sections](docs/bug-devtools-sections.png)
 
 ---
 
