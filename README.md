@@ -1,3 +1,165 @@
+# University – Website QA
+
+## Project Overview
+
+A manual Quality Assurance project that tests an AI-generated full-stack university web application supporting student and instructor workflows.
+
+I performed end-to-end manual testing to check application functionality, validate backend API behavior, find defects, and document the results in Jira and Xray.
+
+> **Application under test:** [university_app](https://github.com/glitchitsystem/university_app.git) by glitchitsystem.
+> The QA work in this README (test design, execution, defect reporting and investigation) is my own. The original application documentation is kept unchanged at the bottom of this file.
+
+---
+
+## Tools & Technologies
+
+| Tool            | Purpose                                   |
+| --------------- | ----------------------------------------- |
+| Jira            | Issue tracking and defect management      |
+| Xray            | Test case management and execution        |
+| Google Chrome   | Browser-based testing                     |
+| Chrome DevTools | Network and Console inspection            |
+| GitHub          | Version control and project documentation |
+| Node.js & npm   | Local application environment             |
+
+## Testing Environment
+
+| Item         | Value                                            |
+| ------------ | ------------------------------------------------ |
+| Frontend     | `http://localhost:5173/`                         |
+| Backend API  | `http://localhost:3000`                          |
+| Browser      | Google Chrome                                    |
+| Testing Type | Manual Functional Testing and End-to-End Testing |
+
+---
+
+## Testing Scope
+
+I designed and ran **48 manual test cases** across **9 functional areas**:
+
+1. Authentication & Navigation
+2. Courses
+3. Sections
+4. Schedule & Registrations
+5. Directories & Books
+6. Authentication & Session
+7. Registration Actions
+8. Profile Updates – Student
+9. Profile Updates – Instructor
+
+The test cases are organized in Jira Xray with one shared precondition, and each one is linked to its User Story for requirement traceability.
+
+---
+
+## Test Execution Results
+
+| Metric           | Result    |
+| ---------------- | --------- |
+| Total Test Cases | 48        |
+| ✅ Passed        | 46        |
+| ❌ Failed        | 2         |
+| Pass Rate        | **95.8%** |
+
+Execution results are recorded in Xray, and the Jira workflow statuses of the related User Stories show which passed and which failed.
+
+**Both failed test cases (registration from Sections and registration from Course Details) trace back to the same defect**, described below.
+
+---
+
+## Defect Report
+
+**Jira Project:** University – Website QA
+
+### Reported Bug
+
+Clicking **Register** (from Sections or Course Details) returns `400 "Already registered"` despite no enrollment shown.
+
+### Affected Workflows
+
+- Registration from the **Sections** list
+- Registration from the **Course Details** page
+
+### Steps to Reproduce
+
+1. Log in as a student.
+2. Open the **Sections** list, or open a course's **Course Details** page.
+3. Choose a section where no enrollment is shown for the student.
+4. Click **Register**.
+
+### Expected Result
+
+Registration succeeds when the student has no active enrollment and all other registration requirements are met.
+
+### Actual Result
+
+Registration fails with `400 Bad Request` and the message `Already registered`, even though no active enrollment is shown.
+
+**DevTools evidence:**
+
+```
+POST /api/registrations → 400 Bad Request
+{ "message": "Already registered" }
+```
+
+### Technical Investigation
+
+Backend code investigation identified a potential issue in duplicate-registration validation:
+
+- The registration endpoint checks for an existing record using `studentId` and `sectionId` without considering registration status.
+- Additionally, the drop operation updates the registration status to `dropped` while retaining the record.
+- As a result, previously dropped registrations may still be detected as existing registrations, preventing re-registration.
+
+The backend implementation supports this suspected root cause, pending verification against the affected database record.
+
+---
+
+## QA Evidence
+
+### Xray Test Execution
+
+Execution results for the 48 manual test cases and their pass/fail statuses.
+
+![Xray Test Execution](docs/xray-test-execution.png)
+
+### Xray Test Repository
+
+The 48 test cases organized by functional area.
+
+![Xray Test Repository](docs/xray-test-repository.png)
+
+### Jira Bug Report
+
+The registration defect, its reproduction steps, and the technical investigation.
+
+![Jira Bug Report](docs/jira-bug-report.png)
+
+### Additional Evidence
+
+- [jira-board.png](docs/jira-board.png) – Jira board and workflow statuses
+- [jira-bug-report-2.png](docs/jira-bug-report-2.png) – Additional bug report evidence
+- [bug-devtools-course-details.png](docs/bug-devtools-course-details.png) – Course Details registration error
+- [bug-devtools-sections.png](docs/bug-devtools-sections.png) – Sections registration error
+
+---
+
+## Skills Demonstrated
+
+- Manual functional and end-to-end testing
+- Test case design, execution, and requirement traceability
+- API response validation with Chrome DevTools
+- Defect reporting and root-cause investigation
+- Test management with Jira and Xray
+
+---
+
+---
+
+# Original Application Documentation
+
+_The original application description, features, and installation instructions are kept unchanged below._
+
+---
+
 # University API + Web (SQLite + React + Sequelize)
 
 Feature-rich Express API for the University database in `university.db` (SQLite) and a lightweight React web app to interact with it. Supports instructor and student roles with JWT auth, CRUD endpoints, and registration workflows.
